@@ -1,49 +1,95 @@
-# Travel Memory
+# Travel Memory Deployment Project
 
-`.env` file to work with the backend after creating a database in mongodb: 
+## Project Overview
 
-```
-MONGO_URI='ENTER_YOUR_URL'
-PORT=3001
-```
+This project demonstrates the deployment of the Travel Memory MERN Stack application on AWS Cloud infrastructure using multiple EC2 instances, AWS Application Load Balancer, NGINX, MongoDB Atlas, PM2, and GoDaddy DNS.
 
-Data format to be added: 
+The application has been deployed using a scalable architecture consisting of a dedicated frontend server and multiple backend servers behind a load balancer.
 
-```json
-{
-    "tripName": "Incredible India",
-    "startDateOfJourney": "19-03-2022",
-    "endDateOfJourney": "27-03-2022",
-    "nameOfHotels":"Hotel Namaste, Backpackers Club",
-    "placesVisited":"Delhi, Kolkata, Chennai, Mumbai",
-    "totalCost": 800000,
-    "tripType": "leisure",
-    "experience": "Lorem Ipsum, Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum,Lorem Ipsum, ",
-    "image": "https://t3.ftcdn.net/jpg/03/04/85/26/360_F_304852693_nSOn9KvUgafgvZ6wM0CNaULYUa7xXBkA.jpg",
-    "shortDescription":"India is a wonderful country with rich culture and good people.",
-    "featured": true
-}
-```
+---
+
+# Student Information
+
+**Name:** Satyendra Dhotre
+
+**GitHub Repository:**
+
+https://github.com/Drstrange1919/TravelMemory-Deployment-Project1
+
+**Live URL:**
+
+https://univone3.me
+
+---
+
+# Original Project Repository
+
+The original Travel Memory application source code was obtained from:
+
+https://github.com/UnpredictablePrashant/TravelMemory
+
+---
+
+# Technology Stack
+
+## Frontend
+
+- React.js
+- HTML5
+- CSS3
+- JavaScript
+
+## Backend
+
+- Node.js
+- Express.js
+
+## Database
+
+- MongoDB Atlas
+
+## DevOps & Infrastructure
+
+- AWS EC2
+- AWS Application Load Balancer
+- NGINX
+- PM2
+- GitHub
+- GoDaddy DNS
+- SSL/TLS
+
+---
+
+# Infrastructure Architecture
+
+```text
+                        Internet Users
+                               |
+                               |
+                        GoDaddy DNS
+                         univone3.me
+                               |
+                               |
+                  AWS Application Load Balancer
+                               |
+                --------------------------------
+                |                              |
+                |                              |
+              TMB1                           TMB2
+        Backend Instance 1             Backend Instance 2
+          54.224.248.52                 13.220.251.208
+             Port 3000                    Port 3000
+                |                             |
+                |                             |
+                ------------+-----------------
+                            |
+                            |
+                      MongoDB Atlas
+                            |
+                            |
+                       TM Database
 
 
-For frontend, you need to create `.env` file and put the following content (remember to change it based on your requirements):
-```bash
-REACT_APP_BACKEND_URL=http://localhost:3001
-```
-
-## How to run BE
-
-Note: Make sure you have the .env file already added
-```bash
-cd backend
-npm install
-node index.js
-```
-
-## How to run FE
-Note: Make sure you have the .env file already added
-```bash
-cd frontend
-npm install
-npm start
-```
+                     TMF Frontend Server
+                       44.203.86.108
+                   React + NGINX Hosting
